@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <limits.h>
+
+#define V 5   // Number of vertices
+
+// Function to find vertex with minimum distance
+int minDistance(int dist[], int visited[]) {
+    int min = INT_MAX, min_index;
+
+    for (int v = 0; v < V; v++) {
+        if (visited[v] == 0 && dist[v] <= min) {
+            min = dist[v];
+            min_index = v;
+        }
+    }
+    return min_index;
+}
+
+// Dijkstra Algorithm
+void dijkstra(int graph[V][V], int start) {
+    int dist[V];        // Output array (shortest distances)
+    int visited[V];     // Visited set
+
+    // Initialize distances
+    for (int i = 0; i < V; i++) {
+        dist[i] = INT_MAX;
+        visited[i] = 0;
+    }
+
+    dist[start] = 0;
+
+    // Find shortest path for all vertices
+    for (int count = 0; count < V - 1; count++) {
+
+        int u = minDistance(dist, visited);
+        visited[u] = 1;
+
+        for (int v = 0; v < V; v++) {
+
+            if (!visited[v] &&
+                graph[u][v] &&
+                dist[u] != INT_MAX &&
+                dist[u] + graph[u][v] < dist[v]) {
+
+                dist[v] = dist[u] + graph[u][v];
+            }
+        }
+    }
+
+    // Print results
+    printf("Vertex\tDistance from Source\n");
+    for (int i = 0; i < V; i++) {
+        printf("%d \t\t %d\n", i, dist[i]);
+    }
+}
+
+// Driver Code
+int main() {
+
+    int graph[V][V] = {
+        {0, 10, 0, 5, 0},
+        {10, 0, 1, 2, 0},
+        {0, 1, 0, 9, 4},
+        {5, 2, 9, 0, 2},
+        {0, 0, 4, 2, 0}
+    };
+
+    int start = 0;
+    dijkstra(graph, start);
+
+    return 0;
+}
